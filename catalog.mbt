@@ -47,7 +47,7 @@ pub let problem_content_type : String = "application/problem+json; charset=utf-8
 
 ///|
 /// Default HTTP `User-Agent` header value for integrations using `paymos-dev/paymos`.
-pub let user_agent : String = "paymos-moonbit/1.0.0"
+pub let user_agent : String = "paymos-moonbit/0.1.0"
 
 ///|
 /// Standard Paymos incoming processing fee per settled incoming transfer.

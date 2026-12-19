@@ -2,7 +2,7 @@
 
 All notable changes to `paymos-dev/paymos` (`moonbit-paymos`) are documented in this file.
 
-## [1.0.0] - 2026-12-19
+## [0.1.0] - 2026-12-19
 
 ### Added
 - Zero-dependency pure MoonBit SDK and webhook verifier (`paymos-dev/paymos`) using only `moonbitlang/core`.
