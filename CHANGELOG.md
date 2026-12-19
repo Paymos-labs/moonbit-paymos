@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to `paymos-dev/paymos` (`moonbit-paymos`) are documented in this file.
+
+## [1.0.0] - 2026-12-19
+
+### Added
+- Zero-dependency pure MoonBit SDK and webhook verifier (`paymos-dev/paymos`) using only `moonbitlang/core`.
+- `crypto.mbt`: Full RFC 6234 SHA-256, RFC 2104 HMAC-SHA256, RFC 4648 Base64, lowercase hex encoding, non-short-circuiting constant-time byte equality, strict UTF-16-to-UTF-8 validation, and RFC 3986 percent-encoding.
+- `auth.mbt`: Canonical Paymos Merchant API v1 request signing (`Authorization: HMAC-SHA256 {api_key}:{base64_hmac}` + `X-Request-Timestamp`), RFC 3986 encode-before-sort query canonicalization, empty-body `""` hashing, single locked host `https://api.paymos.io`, route-vs-role and environment validation on raw and percent-decoded lowercase paths (refusing `/v1/time`, enforcing `rk_*` on `/v1/balances*` and `/v1/withdrawals*` and `/v1/sandbox/withdrawals*`, `pk_*` on `/v1/invoices*`, `/v1/payment-channels*`, `/v1/payment-channel-deposits*`, and `/v1/refunds*`, `*_test_*` on `/v1/sandbox/*`, rejecting `wgt_*` and mismatched `live`/`test` secrets), unsigned `/v1/time` headers, and bounded `parse_server_time`.
+- `webhook.mbt`: Strict `X-Webhook-Signature` parser (`t={unix},v1={64-lower-hex}`, `t > 0`) and constant-time verifier evaluating every `(secret, v1)` pair without early exit, primary + optional rotated previous `whsec_*` support, replay window enforcement (`0..=86400`s), RFC 9110 header name validation rejecting non-canonical aliases and duplicate headers, and canonical webhook envelope decoding.
+- `checkout.mbt`: Strict Hosted Checkout URL allowlist validator and builder accepting only `https://checkout.paymos.io/invoice/{id}` and `https://pay.paymos.io/i/{id}` while rejecting userinfo, ports, trailing dots, `?`, `#`, `%`, `..`, backslashes, control characters, and embedded key prefixes (including `wgt_`).
+- `catalog.mbt`: Canonical Paymos catalog constants and validators for 4 stablecoins (`USDT`, `USDC`, `USD1`, `DAI`, 2dp) strictly separated from gold-backed `XAUT` (6dp), 13 mainnet deposit networks vs. 11 Payment Channel and withdrawal networks (`NEAR` and `SUI` deposit-only), 45 ISO 4217 fiat currencies (`JPY`/`KRW`/`VND`/`CLP` at 0dp, `BHD`/`KWD` at 3dp, 39 at 2dp), 9 exact `InvoiceStatus` values, 18 `WebhookEventType` values, and HTTP status-to-error-category mapping.
+- `payloads.mbt`: Validated canonical JSON payload builders for `CreateInvoiceRequest`, `CancelInvoiceRequest` (`reason` 1..500 Unicode characters), `CreatePaymentChannelRequest` (strictly `project_id` and `external_id` only), and `CreateRefundRequest`.
+- `problem.mbt`: Strict RFC 9457 `ProblemDetails` model, canonical response headers, and fail-closed linear-time `O(N)` secret redactor defending against Pass-0 prefix blinding, multi-pass percent/JSON/Unicode escapes, control-character splicing, `HMAC-SHA256`/`Bearer`/`Basic` credentials, and `t=`/`v1=` webhook signatures without splitting `[REDACTED]` or UTF-8/UTF-16 sequences during truncation.
+- Complete self-contained test suite (`conformance_test.mbt` and `security_and_canon_test.mbt`) pinning all 20/20 cross-SDK conformance vectors and security invariants.

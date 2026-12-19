@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  check-and-test:
+    name: MoonBit Check & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MoonBit CLI
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: Print MoonBit toolchain version
+        run: moon version --all
+
+      - name: Check with warnings denied
+        run: moon check --deny-warn
+
+      - name: Verify formatting
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: Run unit and 20/20 conformance tests (wasm-gc)
+        run: moon test --target wasm-gc
+
+      - name: Run unit and 20/20 conformance tests (wasm)
+        run: moon test --target wasm
+
+      - name: Run unit and 20/20 conformance tests (js)
+        run: moon test --target js

@@ -1,0 +1,505 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "paymos-dev/paymos"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub let api_base_url : String
+
+pub fn ascii_to_lower(String) -> String
+
+pub fn ascii_to_upper(String) -> String
+
+pub fn asset_decimals(String) -> Int32?
+
+pub let auth_scheme : String
+
+pub let authorization_header : String
+
+pub fn base64_encode(Bytes) -> String
+
+pub fn build_canonical_query(Array[(String, String)]) -> String raise AuthError
+
+pub fn build_checkout_url(String) -> String raise CheckoutError
+
+pub fn build_short_checkout_url(String) -> String raise CheckoutError
+
+pub fn build_webhook_signature_header(String, Int64, Bytes, secondary_secret? : String?) -> String raise WebhookError
+
+pub let checkout_host : String
+
+pub fn constant_time_eq(Bytes, Bytes) -> Bool
+
+pub fn constant_time_eq_str(String, String) -> Bool
+
+pub fn crypto_asset(String) -> CryptoAsset?
+
+pub fn crypto_assets() -> Array[CryptoAsset]
+
+pub let custody_model : String
+
+pub let dashboard_url : String
+
+pub let default_max_body_bytes : Int32
+
+pub let default_max_diagnostic_length : Int32
+
+pub let default_tolerance_seconds : Int64
+
+pub fn deposit_networks() -> Array[String]
+
+pub fn deposit_only_networks() -> Array[String]
+
+pub fn endpoint_auth_for_path(String, String) -> (EndpointAuth, Bool)
+
+pub fn error_category_for_status(Int32) -> String
+
+pub fn extract_webhook_signature_header(Array[(String, String)]) -> String raise WebhookError
+
+pub fn fiat_currencies() -> Array[FiatCurrency]
+
+pub fn fiat_minor_units(String) -> Int32?
+
+pub fn gold_backed_assets() -> Array[String]
+
+pub fn has_control_chars(String) -> Bool
+
+pub fn has_unpaired_surrogate(String) -> Bool
+
+pub fn hex_encode_lower(Bytes) -> String
+
+pub let high_volume_processing_fee_floor : String
+
+pub fn hmac_sha256(Bytes, Bytes) -> Bytes
+
+pub fn hmac_sha256_base64(Bytes, Bytes) -> String
+
+pub fn hmac_sha256_hex(Bytes, Bytes) -> String
+
+pub fn is_crypto_asset(String) -> Bool
+
+pub fn is_deposit_network(String) -> Bool
+
+pub fn is_deposit_only_network(String) -> Bool
+
+pub fn is_fiat_currency(String) -> Bool
+
+pub fn is_gold_backed_asset(String) -> Bool
+
+pub fn is_payment_channel_network(String) -> Bool
+
+pub fn is_stablecoin(String) -> Bool
+
+pub fn is_supported_invoice_currency(String) -> Bool
+
+pub fn is_valid_rfc9110_header_name(String) -> Bool
+
+pub fn is_withdrawal_network(String) -> Bool
+
+pub let max_allowed_body_bytes : Int32
+
+pub let max_problem_field_errors : Int32
+
+pub let max_request_timestamp_seconds : Int64
+
+pub let max_server_time_seconds : Int64
+
+pub let max_tolerance_seconds : Int64
+
+pub let min_server_time_seconds : Int64
+
+pub fn network_info(String) -> NetworkInfo?
+
+pub fn networks() -> Array[NetworkInfo]
+
+pub fn normalize_raw_query(String) -> String raise AuthError
+
+pub let onboarding_model : String
+
+pub fn parse_server_time(String) -> Int64 raise AuthError
+
+pub fn parse_signature_header(String) -> ParsedSignatureHeader raise WebhookError
+
+pub fn payment_channel_networks() -> Array[String]
+
+pub let problem_content_type : String
+
+pub fn problem_response_headers() -> Array[(String, String)]
+
+pub let problem_type_base : String
+
+pub fn redact_and_truncate(String, Int32, extra_secrets? : Array[String]) -> String
+
+pub fn redact_secrets(String, extra_secrets? : Array[String]) -> String
+
+pub let redacted : String
+
+pub fn rfc3986_encode(String) -> String
+
+pub fn sha256(Bytes) -> Bytes
+
+pub fn sha256_body_hash(Bytes) -> String
+
+pub fn sha256_hex(Bytes) -> String
+
+pub let short_checkout_host : String
+
+pub fn sign_request(ApiCredentials, String, String, String, String, Int64) -> SignedRequest raise AuthError
+
+pub fn sign_request_bytes(ApiCredentials, String, String, String, Bytes, Int64) -> SignedRequest raise AuthError
+
+pub fn sign_webhook_payload(String, Int64, Bytes) -> String raise WebhookError
+
+pub fn stablecoins() -> Array[String]
+
+pub let standard_processing_fee_percent : String
+
+pub fn strip_control_chars(String) -> String
+
+pub let timestamp_header : String
+
+pub fn unsigned_time_request_headers() -> Array[(String, String)]
+
+pub let user_agent : String
+
+pub fn validate_api_base_url(String) -> String raise CheckoutError
+
+pub fn validate_api_key(String) -> ApiKeyInfo raise AuthError
+
+pub fn validate_api_secret(String) -> KeyEnvironment raise AuthError
+
+pub fn validate_checkout_url(String) -> ValidatedCheckoutUrl raise CheckoutError
+
+pub fn validate_invoice_id(String) -> String raise CheckoutError
+
+pub let webhook_signature_header : String
+
+pub let withdrawal_commission_note : String
+
+pub fn withdrawal_networks() -> Array[String]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror AuthError {
+  InvalidApiKey(String)
+  InvalidApiSecret(String)
+  EnvironmentMismatch
+  InvalidKeyRole(expected~ : KeyRole, actual~ : KeyRole)
+  SandboxRequiresTestKey
+  UnsignedEndpointViolation
+  InvalidMethod
+  InvalidPath(String)
+  InvalidQuery(String)
+  InvalidBody(String)
+  InvalidTimestamp(String)
+  InvalidServerTime(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror CheckoutError {
+  InvalidLength(String)
+  DisallowedCharacters(String)
+  InvalidScheme
+  DisallowedAuthority(String)
+  MalformedHost(String)
+  DisallowedHost(String)
+  DisallowedUrlComponent(String)
+  InvalidPath(String)
+  InvalidInvoiceId(String)
+  EmbeddedSecret
+}
+pub fn CheckoutError::code(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror PayloadError {
+  InvalidField(field~ : String, message~ : String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) suberror WebhookError {
+  Configuration(String)
+  PayloadTooLarge
+  InvalidHeaderName(String)
+  ForbiddenHeaderAlias(String)
+  MalformedHeader(String)
+  TimestampOutsideTolerance(timestamp~ : Int64, skew_seconds~ : Int64)
+  SignatureMismatch
+  InvalidPayload(String)
+  UnknownEventType
+  InvalidClock
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AddressGroup {
+  Tron
+  Evm
+  Ton
+  Solana
+  Near
+  Sui
+}
+
+#derive(Eq)
+pub struct ApiCredentials {
+  // private fields
+}
+pub fn ApiCredentials::environment(Self) -> KeyEnvironment
+pub fn ApiCredentials::info(Self) -> ApiKeyInfo
+pub fn ApiCredentials::new(String, String) -> Self raise AuthError
+pub fn ApiCredentials::role(Self) -> KeyRole
+pub impl Show for ApiCredentials
+pub impl @debug.Debug for ApiCredentials
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ApiKeyInfo {
+  role : KeyRole
+  environment : KeyEnvironment
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AssetKind {
+  Stablecoin
+  GoldBacked
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CancelInvoiceRequest {
+  reason : String
+}
+pub fn CancelInvoiceRequest::new(String) -> Self raise PayloadError
+pub fn CancelInvoiceRequest::to_json_string(Self) -> String raise PayloadError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CreateInvoiceRequest {
+  project_id : String
+  amount : String
+  currency : String
+  external_order_id : String
+  network : String?
+  customer_fee_percent : Int32?
+  client_id : String?
+  products : ProductsOption
+}
+pub fn CreateInvoiceRequest::new(String, String, String, String, network? : String?, customer_fee_percent? : Int32?, client_id? : String?, products? : ProductsOption) -> Self
+pub fn CreateInvoiceRequest::to_json_string(Self) -> String raise PayloadError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CreatePaymentChannelRequest {
+  project_id : String
+  external_id : String
+}
+pub fn CreatePaymentChannelRequest::new(String, String) -> Self raise PayloadError
+pub fn CreatePaymentChannelRequest::to_json_string(Self) -> String raise PayloadError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CreateRefundRequest {
+  invoice_id : String
+  mode : RefundMode
+  external_order_id : String
+}
+pub fn CreateRefundRequest::new(String, RefundMode, String) -> Self raise PayloadError
+pub fn CreateRefundRequest::to_json_string(Self) -> String raise PayloadError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CryptoAsset {
+  code : String
+  name : String
+  kind : AssetKind
+  invoice_decimals : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EndpointAuth {
+  Unsigned
+  Payment
+  Payout
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FiatCurrency {
+  code : String
+  minor_units : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct InvoiceProductItem {
+  title : String
+  description : String?
+  quantity : Int32
+  unit_amount : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum InvoiceStatus {
+  AwaitingClient
+  AwaitingPayment
+  Confirming
+  UnderpaidWaiting
+  Paid
+  PaidOver
+  Underpaid
+  Expired
+  Cancelled
+}
+pub fn InvoiceStatus::all() -> Array[Self]
+pub fn InvoiceStatus::from_wire(String) -> Self?
+pub fn InvoiceStatus::is_final(Self) -> Bool
+pub fn InvoiceStatus::to_wire(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum KeyEnvironment {
+  Live
+  Test
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum KeyRole {
+  Payment
+  Payout
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NetworkInfo {
+  code : String
+  name : String
+  supports_deposit : Bool
+  supports_payment_channel : Bool
+  supports_withdrawal : Bool
+  address_group : AddressGroup
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParsedSignatureHeader {
+  timestamp : Int64
+  signatures : Array[String]
+}
+
+#derive(Eq)
+pub(all) struct ProblemDetails {
+  type_uri : String
+  title : String
+  status : Int32
+  detail : String
+  code : String?
+  field : String?
+  trace_id : String?
+  errors : Array[ProblemFieldError]
+}
+pub fn ProblemDetails::category(Self) -> String
+pub fn ProblemDetails::first_field_error(Self) -> ProblemFieldError?
+pub fn ProblemDetails::new(String, Int32, String, String, field? : String?, extra_secrets? : Array[String]) -> Self
+pub fn ProblemDetails::parse(String, Int32, extra_secrets? : Array[String], max_len? : Int32) -> Self
+pub impl Show for ProblemDetails
+pub impl @debug.Debug for ProblemDetails
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProblemFieldError {
+  code : String?
+  field : String?
+  message : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ProductsOption {
+  Omit
+  Null
+  Items(Array[InvoiceProductItem])
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RefundMode {
+  Full
+  Overpayment
+}
+pub fn RefundMode::to_wire(Self) -> String
+
+#derive(Eq)
+pub struct SignedRequest {
+  method_name : String
+  path : String
+  query : String
+  timestamp : String
+  body_hash : String
+  string_to_sign : String
+  signature : String
+  authorization : String
+}
+pub fn SignedRequest::auth_headers(Self) -> Array[(String, String)]
+pub impl Show for SignedRequest
+pub impl @debug.Debug for SignedRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidatedCheckoutUrl {
+  url : String
+  host : String
+  path : String
+  invoice_id : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VerifiedSignature {
+  timestamp : Int64
+  matched_signature_index : Int32
+  matched_previous_secret : Bool
+  signature_count : Int32
+  skew_seconds : Int64
+}
+
+#derive(Eq)
+pub(all) struct WebhookEvent {
+  event_id : String
+  event_type : String
+  known_event_type : WebhookEventType?
+  version : Int32
+  occurred_at : Int64
+  data : Map[String, @json.Json]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WebhookEventType {
+  InvoiceAwaitingPayment
+  InvoiceConfirming
+  InvoiceUnderpaidWaiting
+  InvoicePaid
+  InvoicePaidOver
+  InvoiceUnderpaid
+  InvoiceExpired
+  InvoiceCancelled
+  InvoicePaidLate
+  WithdrawalCreated
+  WithdrawalProcessing
+  WithdrawalCompleted
+  WithdrawalFailed
+  WithdrawalCancelled
+  WithdrawalCompletionRewound
+  PaymentChannelDepositConfirming
+  PaymentChannelDepositReorged
+  PaymentChannelDepositConfirmed
+}
+pub fn WebhookEventType::all() -> Array[Self]
+pub fn WebhookEventType::from_wire(String) -> Self?
+pub fn WebhookEventType::to_wire(Self) -> String
+
+#derive(Eq)
+pub struct WebhookVerifier {
+  // private fields
+}
+pub fn WebhookVerifier::new(String) -> Self raise WebhookError
+pub fn WebhookVerifier::parse_webhook_event(Self, String, Bytes, Int64) -> WebhookEvent raise WebhookError
+pub fn WebhookVerifier::parse_webhook_event_strict(Self, String, Bytes, Int64) -> WebhookEvent raise WebhookError
+pub fn WebhookVerifier::parse_webhook_headers_strict(Self, Array[(String, String)], Bytes, Int64) -> WebhookEvent raise WebhookError
+pub fn WebhookVerifier::verify_at(Self, String, Bytes, Int64) -> VerifiedSignature raise WebhookError
+pub fn WebhookVerifier::verify_headers_at(Self, Array[(String, String)], Bytes, Int64) -> VerifiedSignature raise WebhookError
+pub fn WebhookVerifier::with_max_body_bytes(Self, Int32) -> Self raise WebhookError
+pub fn WebhookVerifier::with_previous_secret(Self, String) -> Self raise WebhookError
+pub fn WebhookVerifier::with_tolerance_seconds(Self, Int64) -> Self raise WebhookError
+pub impl Show for WebhookVerifier
+pub impl @debug.Debug for WebhookVerifier
+
+// Type aliases
+
+// Traits
